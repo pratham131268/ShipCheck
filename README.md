@@ -257,7 +257,7 @@ curl -b reviewer-cookies.txt -X POST http://localhost:3000/api/auth/logout
 
 ## SQLite Persistence & Demo Data
 
-- The SQLite database is stored locally at `data/shipcheck.db` (configured via `SHIPCHECK_DB_PATH` if you need a custom path).
+- The SQLite database is stored locally at `data/shipcheck.db` (configured via `DB_PATH` or `SHIPCHECK_DB_PATH` if you need a custom path).
 - On startup, `server/database.js` creates both the `submissions` and `users` tables automatically if they do not already exist, preserving any existing records.
 - All queries use parameterized prepared statements (`?` placeholders) via `better-sqlite3` to prevent SQL injection.
 - On initial empty startup (or when running `npm run seed`), `scripts/seed.js` inserts 5 demo submissions inside a transaction **only if the table is empty**:
@@ -295,3 +295,28 @@ See [TEST_LOG.md](./TEST_LOG.md) for the complete test matrix and bug report.
    git remote add origin https://github.com/<your-username>/shipcheck.git
    git push -u origin main
    ```
+
+## Hosting on Render
+
+ShipCheck is preconfigured for [Render](https://render.com) with `DB_PATH`, `PORT`, `trust proxy`, `secure: 'auto'` session cookies, and a [render.yaml](./render.yaml) Blueprint.
+
+### Option A: Deploy with Blueprint (`render.yaml`)
+
+1. Push your repository to GitHub (make sure `node_modules/` and `*.db` files are ignored by `.gitignore`).
+2. In the Render Dashboard, click **New +** -> **Blueprint** and connect your GitHub repository.
+3. Render reads `render.yaml`, installs dependencies (`npm install`), generates `SESSION_SECRET`, and starts the app (`npm start`).
+
+### Option B: Manual Render Web Service Setup
+
+1. In the Render Dashboard, click **New +** -> **Web Service** and select your GitHub repository.
+2. Configure the service:
+   - **Environment**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+3. Add Environment Variables:
+   - `NODE_ENV` = `production`
+   - `SESSION_SECRET` = *(a long random secret string)*
+   - `DB_PATH` = `./data/shipcheck.db` *(or `/var/data/shipcheck.db` if using a Render Persistent Disk mounted at `/var/data`)*
+4. Click **Create Web Service**. Render automatically injects `PORT` and exposes your app over HTTPS.
+
+> **Persistence Note on Render**: On Render's free Web Service tier, the local filesystem resets on redeploys/spins down, so SQLite re-seeds demo data on fresh boots. For permanent production SQLite persistence on Render, attach a **Persistent Disk** (Starter+ plan) mounted at `/var/data` and set `DB_PATH=/var/data/shipcheck.db`.

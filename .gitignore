@@ -2,11 +2,11 @@
 node_modules/
 
 # SQLite database files
-data/*.db
-data/*.db-wal
-data/*.db-shm
-data/*.sqlite
-data/*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 
 # Environment and logs
 .env

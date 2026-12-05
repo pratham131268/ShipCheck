@@ -38,6 +38,9 @@ function createApp(options = {}) {
 
   const app = express();
 
+  // Trust Render's reverse proxy so secure session cookies work behind HTTPS termination
+  app.set('trust proxy', 1);
+
   app.use(express.json({ limit: '100kb' }));
 
   // Handle malformed JSON bodies with consistent JSON error responses
@@ -54,9 +57,11 @@ function createApp(options = {}) {
       secret: process.env.SESSION_SECRET || 'shipcheck-local-session-secret',
       resave: false,
       saveUninitialized: false,
+      proxy: true,
       cookie: {
         httpOnly: true,
         sameSite: 'lax',
+        secure: 'auto',
         maxAge: 8 * 60 * 60 * 1000
       }
     })
