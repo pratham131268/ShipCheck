@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# SQLite database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+
+# Environment and logs
+.env
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

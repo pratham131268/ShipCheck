@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShipCheck — Sign In</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/login.html" class="brand" aria-label="ShipCheck Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ShipCheck</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tag">Deliverable Review</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="auth-container">
+      <section class="panel" aria-labelledby="login-heading">
+        <div class="panel-header">
+          <h1 id="login-heading" class="panel-title">Sign In</h1>
+          <span class="panel-meta">Role-based access</span>
+        </div>
+
+        <div class="panel-body">
+          <p class="auth-intro">Sign in with your Developer or Reviewer account to access the deliverable review workspace.</p>
+
+          <div id="login-banner" class="banner banner-error hidden" role="alert">
+            <span id="login-banner-text"></span>
+            <button type="button" id="login-banner-close" class="banner-close" aria-label="Dismiss message">&times;</button>
+          </div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="email" class="field-label">Email Address<span class="field-req" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="input input-mono"
+                placeholder="name@shipcheck.local"
+                autocomplete="username"
+                required
+              >
+              <span id="email-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="password" class="field-label">Password<span class="field-req" aria-hidden="true">*</span></label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <span id="password-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="auth-actions">
+              <button type="submit" id="login-btn" class="btn btn-primary auth-submit">Sign In</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

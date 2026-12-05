@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShipCheck — Reviewer Queue</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="ShipCheck Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ShipCheck</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tag">Deliverable Review</span>
+      </a>
+
+      <div class="session-bar">
+        <span class="user-identity">
+          <span id="session-user-name" class="user-name">Reviewer</span>
+          <span id="session-user-role" class="role-pill is-reviewer">Reviewer</span>
+        </span>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Reviewer Queue</h1>
+        <p class="page-subtitle">Inspect submitted GitHub repositories, approve deliverables, or request changes with required feedback.</p>
+      </div>
+    </div>
+
+    <div id="reviewer-banner" class="banner hidden" role="status" aria-live="polite">
+      <span id="reviewer-banner-text"></span>
+      <button type="button" id="reviewer-banner-close" class="banner-close" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <section class="panel" aria-label="Review queue">
+      <div class="list-toolbar">
+        <div class="filter-group" role="tablist" aria-label="Filter submissions by status">
+          <button type="button" class="filter-btn is-active" data-filter="All" role="tab" aria-selected="true">
+            All <span class="filter-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="Pending" role="tab" aria-selected="false">
+            Pending <span class="filter-count" id="count-pending">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="Approved" role="tab" aria-selected="false">
+            Approved <span class="filter-count" id="count-approved">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="Changes Requested" role="tab" aria-selected="false">
+            Changes Requested <span class="filter-count" id="count-changes">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+
+      <div id="review-list" class="submission-list">
+        <div class="state-box">
+          <p class="state-desc"><span class="spinner" aria-hidden="true"></span>Loading review queue...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/reviewer.js"></script>
+</body>
+</html>

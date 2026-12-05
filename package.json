@@ -1,0 +1,25 @@
+{
+  "name": "shipcheck",
+  "version": "1.0.0",
+  "description": "GitHub Deliverable Review Tracker for engineering teams",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "github",
+    "code-review",
+    "deliverables",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.21.2",
+    "express-session": "^1.19.0"
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShipCheck — Developer Workspace</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="ShipCheck Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ShipCheck</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tag">Deliverable Review</span>
+      </a>
+
+      <div class="session-bar">
+        <span class="user-identity">
+          <span id="session-user-name" class="user-name">Developer</span>
+          <span id="session-user-role" class="role-pill">Developer</span>
+        </span>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Developer Submissions</h1>
+        <p class="page-subtitle">Submit a GitHub repository deliverable for review and monitor status updates.</p>
+      </div>
+    </div>
+
+    <section class="panel submission-panel" aria-labelledby="submit-heading">
+      <div class="panel-header">
+        <h2 id="submit-heading" class="panel-title">New Deliverable Submission</h2>
+        <span class="panel-meta">Initial status: Pending</span>
+      </div>
+
+      <div class="panel-body">
+        <div id="form-banner" class="banner hidden" role="status" aria-live="polite">
+          <span id="form-banner-text"></span>
+          <button type="button" id="form-banner-close" class="banner-close" aria-label="Dismiss message">&times;</button>
+        </div>
+
+        <form id="submission-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-label-row">
+                <label for="title" class="field-label">Project Title<span class="field-req" aria-hidden="true">*</span></label>
+                <span class="field-hint">3–100 chars</span>
+              </div>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                class="input"
+                placeholder="e.g. CampusSphere"
+                autocomplete="off"
+                maxlength="100"
+                required
+              >
+              <span id="title-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="github-url" class="field-label">GitHub Repository URL<span class="field-req" aria-hidden="true">*</span></label>
+                <span class="field-hint">HTTPS github.com</span>
+              </div>
+              <input
+                type="url"
+                id="github-url"
+                name="githubUrl"
+                class="input input-mono"
+                placeholder="https://github.com/owner/repository"
+                autocomplete="off"
+                required
+              >
+              <span id="github-url-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field field-full">
+              <div class="field-label-row">
+                <label for="summary" class="field-label">Short Summary<span class="field-req" aria-hidden="true">*</span></label>
+                <span id="summary-count" class="field-hint">0 / 500</span>
+              </div>
+              <textarea
+                id="summary"
+                name="summary"
+                class="textarea"
+                placeholder="Summarize what was built, key changes, and anything reviewers should check (10–500 characters)."
+                maxlength="500"
+                required
+              ></textarea>
+              <span id="summary-error" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span class="form-rule-note">Submissions are stored in SQLite and queued for reviewer sign-off.</span>
+            <button type="submit" id="submit-btn" class="btn btn-primary">Submit Deliverable</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="panel-header">
+        <div style="display: flex; align-items: baseline; gap: 10px;">
+          <h2 id="list-heading" class="panel-title">Submitted Deliverables</h2>
+          <span id="submission-count" class="panel-meta">0 total</span>
+        </div>
+        <button type="button" id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+
+      <div id="list-banner" class="banner banner-error hidden" style="margin: 16px 20px 0;" role="alert">
+        <span id="list-banner-text"></span>
+      </div>
+
+      <div id="submissions-container" class="submission-list">
+        <div class="state-box">
+          <p class="state-desc"><span class="spinner" aria-hidden="true"></span>Loading submissions...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/developer.js"></script>
+</body>
+</html>
